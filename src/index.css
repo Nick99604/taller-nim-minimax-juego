@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* === ARQUITECTURA DE COLOR - IA COMMAND CENTER === */
+:root {
+  --bg-main: #0D1117;
+  --bg-card: #161B22;
+  --color-max: #00E5FF;
+  --color-min: #B967FF;
+  --color-terminal: #22C55E;
+  --color-prune: #FF4D6D;
+  --color-text: #F8FAFC;
+  --color-detail: #FACC15;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--color-text);
+  overflow-x: hidden;
+}
+
+/* Fondo con cuadrícula oscura tipo laboratorio digital */
+.command-grid-bg {
+  background-size: 30px 30px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+/* Efecto Glassmorphism */
+.glass-panel {
+  background: rgba(22, 27, 34, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* === MÁSCARAS GEOMÉTRICAS CLÁSICAS DE TEORÍA DE JUEGOS === */
+.badge-triangle-up {
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.badge-triangle-down {
+  clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+}
+
+/* === MOTOR DE CONEXIÓN GRÁFICA FLUIDA DISTRIBUIDA === */
+.tree-container {
+  width: 100%;
+  display: block;
+  text-align: center;
+}
+
+.tree-container ul {
+  padding-top: 32px; 
+  position: relative;
+  display: table;
+  width: 100%;
+  margin: 0;
+  padding-left: 0;
+}
+
+.tree-container li {
+  display: table-cell;
+  text-align: center;
+  list-style-type: none;
+  position: relative;
+  padding: 32px 2px 0 2px;
+  vertical-align: top;
+}
+
+/* Líneas verticales descendentes */
+.tree-container ul ul::before {
+  content: '';
+  position: absolute; 
+  top: 0; 
+  left: 50%;
+  width: 2px;
+  height: 32px;
+  background: linear-gradient(to bottom, rgba(0, 229, 255, 0.4), rgba(185, 103, 255, 0.4));
+}
+
+/* Brazos horizontales conectores */
+.tree-container li::before, .tree-container li::after {
+  content: '';
+  position: absolute; 
+  top: 0; 
+  right: 50%;
+  border-top: 2px solid rgba(255, 255, 255, 0.12);
+  width: 50%; 
+  height: 32px;
+}
+.tree-container li::after {
+  right: auto; 
+  left: 50%;
+  border-left: 2px solid rgba(255, 255, 255, 0.12);
+}
+
+.tree-container li:only-child::after, .tree-container li:only-child::before {
+  display: none;
+}
+.tree-container li:only-child { 
+  padding-top: 0;
+}
+.tree-container li:first-child::before, .tree-container li:last-child::after {
+  border: 0 none;
+}
+.tree-container li:last-child::before {
+  border-right: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0 6px 0 0;
+}
+.tree-container li:first-child::after {
+  border-radius: 6px 0 0 0;
+}
+
+/* Variación para ramas podadas */
+.tree-container li.branch-pruned::before,
+.tree-container li.branch-pruned::after,
+.tree-container li.branch-pruned > ul::before {
+  border-color: var(--color-prune) !important;
+  border-style: dashed !important;
+}
+
+.tree-node-wrapper {
+  display: inline-block;
+  position: relative;
+  z-index: 10;
+}
+
+/* Animación de palpitación para nodo bajo inspección activa */
+@keyframes cardActivePulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 5px rgba(0, 229, 255, 0.2); }
+  50% { transform: scale(1.04); box-shadow: 0 0 20px rgba(0, 229, 255, 0.6); }
+}
+.active-card-pulse {
+  animation: cardActivePulse 2s infinite ease-in-out;
+}
